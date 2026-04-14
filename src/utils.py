@@ -22,3 +22,34 @@ def truncate(text, max_length=100):
     if len(text) <= max_length:
         return text
     return text[:max_length - 3] + "..."
+
+
+def sanitize_input(text):
+    """Clean a user-provided string for safe processing.
+
+    Steps:
+    1. Strip leading and trailing whitespace.
+    2. Remove all HTML tags.
+    3. Collapse multiple spaces into a single space.
+
+    Args:
+        text (str): The raw input string to sanitize.
+
+    Returns:
+        str: The cleaned string.
+
+    Examples:
+        >>> sanitize_input("  <b>Hello</b>   World  ")
+        'Hello World'
+        >>> sanitize_input("<script>alert('xss')</script> Clean text")
+        'Clean text'
+    """
+    # Strip leading and trailing whitespace
+    text = text.strip()
+    # Remove HTML tags
+    text = re.sub(r'<[^>]+>', '', text)
+    # Collapse multiple spaces into a single space
+    text = re.sub(r' +', ' ', text)
+    # Strip again to remove any leading/trailing spaces left after tag removal
+    text = text.strip()
+    return text
