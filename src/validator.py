@@ -11,3 +11,9 @@ def validate_phone(phone):
     """Return True if phone number is valid (10 digits)."""
     digits = re.sub(r'\D', '', phone)
     return len(digits) == 10
+
+
+def validate_url(url):
+    """Return True if url is a valid HTTP or HTTPS URL."""
+    pattern = r'^https?://[\w\.-]+\.\w{2,}(/[^\s]*)?$'
+    return bool(re.match(pattern, url, re.IGNORECASE))
