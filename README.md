@@ -1,4 +1,4 @@
-# NemoClaw
+# NemoClaw.AI
 
 A lightweight Python utility library for data processing and validation.
 
